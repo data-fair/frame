@@ -20,6 +20,9 @@
     <p class="my-4 text-subtitle font-italic ">
       An iframe wrapper for powerful Web app integrations.
     </p>
+    <p class="my-4">
+      Published on npm as <code>@data-fair/frame</code> - <a href="https://github.com/data-fair/frame">source on GitHub</a>
+    </p>
   </v-container>
   <v-container
     fluid
@@ -27,7 +30,7 @@
   >
     <v-list class="test">
       <v-list-item :lines="false">
-        <v-list-item-title>It is <strong class="text-primary">lighweight</strong></v-list-item-title>
+        <v-list-item-title>It is <strong class="text-primary">lightweight</strong></v-list-item-title>
         <v-list-item-subtitle>
           It is made of a few hundred lines of code and no dependency.
         </v-list-item-subtitle>

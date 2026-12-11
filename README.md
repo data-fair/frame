@@ -1,5 +1,9 @@
 # d-frame
-An iframe wrapper for powerful web app integrations.
+
+[![npm version](https://img.shields.io/npm/v/@data-fair/frame)](https://www.npmjs.com/package/@data-fair/frame)
+[![License: MIT](https://img.shields.io/npm/l/@data-fair/frame)](./LICENSE)
+
+An iframe wrapper for powerful web app integrations. Published on npm as `@data-fair/frame`.
 
 Lightweight, vanilla JS, no dependency.
 

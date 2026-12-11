@@ -5,6 +5,10 @@
       {{ title }}
     </h1>
 
+    <p class="mb-4">
+      d-frame is published on npm as <code>@data-fair/frame</code>. It defines the <code>&lt;d-frame&gt;</code> custom element for the parent page, and a content script for the page inside the frame.
+    </p>
+
     <h2 class="text-h4 my-4">
       Setup from NPM
     </h2>
@@ -108,6 +112,25 @@ const dFrameAdapter = createDFrameAdapter(reactiveParams)</pre>
 import dFrameContent from '@data-fair/frame/lib/vue-reactive/d-frame-content.js'
 dFrameContent(reactiveParams)</pre>
     </code-block>
+
+    <h2 class="text-h4 mt-6 mb-3">
+      Stability
+    </h2>
+    <p class="mb-4">
+      These modules are the public API, covered by semantic versioning. A parent page and the content of its frame are often separate applications released on their own: any element and any content of the same major version work together.
+    </p>
+    <ul class="ml-6 mb-4">
+      <li>the <code>&lt;d-frame&gt;</code> element: <code>lib/d-frame.js</code>, <code>dist/d-frame.min.js</code>, its attributes, events and methods</li>
+      <li>the content side: <code>lib/d-frame-content.js</code>, <code>dist/d-frame-content.min.js</code></li>
+      <li>the messages exchanged between the two</li>
+      <li>the Vue Router integration: <code>lib/vue-router/d-frame-content.js</code>, <code>lib/vue-router/state-change-adapter.js</code>, <code>lib/vue-router/use-parent-url.js</code></li>
+      <li>the Vue reactive integration: <code>lib/vue-reactive/d-frame-content.js</code>, <code>lib/vue-reactive/state-change-adapter.js</code>, and <code>lib/vue/use-parent-urls.js</code></li>
+      <li>the <a href="v-iframe-compat">v-iframe compatibility</a> script: <code>dist/v-iframe-compat/d-frame-content.min.js</code></li>
+      <li><code>lib/utils/in-iframe.js</code></li>
+    </ul>
+    <p class="mb-4">
+      Other files of the package are internal and may change in any release.
+    </p>
   </v-container>
 </template>
 

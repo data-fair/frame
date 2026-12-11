@@ -1,3 +1,6 @@
+// The protocol between a <d-frame> element and its content, often separate applications released on their own.
+// Public API: within a major version a release may add a message, never change or remove one, and both sides ignore
+// the messages they do not know.
 import { isHttpUrl } from './utils/url.js'
 
 export type MouseEventMessage = ['df-global', 'mouse', MouseEvent['type'], Pick<MouseEvent, 'altKey' | 'ctrlKey' | 'shiftKey' | 'metaKey'>]
