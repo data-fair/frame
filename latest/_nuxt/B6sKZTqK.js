@@ -1,0 +1,1 @@
+import{_ as o,t as r,C as a,A as t,z as s,bc as c}from"./Bw59PCN1.js";import{V as n,a as l}from"./BoxW-bNA.js";import"./DbaOR3Gr.js";import"./BzvMQ5MK.js";import"./DXuoXqo6.js";import"./MxHIMiK3.js";const i={};function p(e,_){return r(),a(l,null,{default:t(()=>[s(n,null,{default:t(()=>[c(e.$slots,"default")]),_:3})]),_:3})}const h=o(i,[["render",p]]);export{h as default};
