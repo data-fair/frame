@@ -2,6 +2,7 @@
 
 import { isCustomMessage, isAddParentUrlListenerMessage, isRemoveParentUrlListenerMessage, isHeightMessage, isInitChildMessage, isMouseEventMessage, isNotifMessage, isReadyMessage, isStateChangeMessage, isReinitHeightMessage, type MouseEventMessage, type ParentMessage } from './messages.js'
 import { parseSyncParams, getChildSrc, getParentUrl, type ParsedSyncParams } from './utils/sync-params.js'
+import { isSameUrl } from './utils/url.js'
 import { isVIframeUiNotif, convertVIframeUiNotif } from './v-iframe-compat/ui-notif.js'
 
 export interface StateChangeAdapter {
@@ -339,7 +340,8 @@ export class DFrameElement extends HTMLElement {
 
     const iframeSrc = getChildSrc(this.fullSrc, window.location.href, this.parsedSyncParams, this.syncPath)
     if (!iframeSrc) return
-    if (iframeSrc === this.currentChildSrc) return
+    // not a comparison of strings: sending again the current state of the child can start an endless loop, see isSameUrl
+    if (this.currentChildSrc !== null && isSameUrl(iframeSrc, this.currentChildSrc)) return
     this.currentChildSrc = iframeSrc
     if (this.childInitialized) {
       this.postMessageToChild(['df-parent', 'updateSrc', iframeSrc])

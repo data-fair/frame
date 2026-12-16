@@ -1,6 +1,6 @@
 import { isInitParentMessage, isMouseEventMessage, isUpdateSrcMessage, type MouseEventMessage, type ChildMessage, type Notif, isParentUrlMessage } from './messages.js'
 import inIframe from './utils/in-iframe.js'
-import { isHttpUrl } from './utils/url.js'
+import { isHttpUrl, isSameUrl } from './utils/url.js'
 
 // prefixed variants are not listed: browsers do not fire them when there is an unprefixed listener
 const windowEventTypes = [
@@ -92,7 +92,8 @@ export default class DFrameContent {
           return
         }
         const newSrc = new URL(message[2], window.location.href).href
-        if (newSrc === window.location.href) return
+        // same check as in the parent, that can run an older version of the library
+        if (isSameUrl(newSrc, window.location.href)) return
         this.log('debug', `update src ${window.location.href} -> ${newSrc}`)
         if (this.options.updateSrc) {
           this.options.updateSrc(newSrc, this)
